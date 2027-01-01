@@ -1,0 +1,8 @@
+30cea15516f9953e9f106475e7ef591d83e55d4bcfbd81db2d7e363ae21eef96  libs/create-fabric-6.0.10.4-1.21.1.jar
+809dd2a7a730d54949d6b41fc9daf45a1c1ce78107c154f204d458b3593cfa07  libs/nested/core-3.8.0.jar
+546b83ccf989958ad606cf5a8aecf7c67132671216e1ca04d8448d7ec56a37f7  libs/nested/create-flywheel-6.0.10.4+1.21.1.jar
+0e393fee5dcba97d62f349c6a18b0478c5c1e1c6faf6ced146d1036104ab636c  libs/nested/create-milk-6.0.10.4+1.21.1.jar
+5a305e62c9cc45da8fe54de37976450d668a5daba21260172f1f13fc267f7606  libs/nested/create-porting_lib_ufo-6.0.10.4+1.21.1.jar
+a882e926842feeeb1825b4322b0ebd392f195fa09205be141c95b4e65f473006  libs/nested/create-registrate_fabric-6.0.10.4+1.21.1.jar
+d819da19f9fe6fa6e100c92f867fdc219a8dd103446df4e6aa66ccf05245f8a8  libs/nested/forgeconfigapiport-fabric-21.1.3.jar
+30bef27ba17cd1cf4706d9dfe154ed172de5af68a681b6b588b714788c859e92  libs/nested/toml-3.8.0.jar

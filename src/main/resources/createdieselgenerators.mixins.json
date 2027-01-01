@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "priority": 1177,
+  "package": "com.jesz.createdieselgenerators.mixins",
+  "refmap": "createdieselgenerators.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "BasinRecipeMixin",
+    "ContraptionMixin",
+    "CopycatBlockMixin",
+    "CreeperMixin",
+    "EntityMixin",
+    "LootItemAccessor",
+    "LootPoolAccessor",
+    "LootTableAccessor",
+    "MechanicalPressBlockEntityMixin",
+    "ShaftBlockMixin",
+    "UseOnContextInvoker",
+    "SableAssemblyMixin"
+  ],
+  "client": [
+    "AgeableListModelAccessor",
+    "BasinRendererMixin",
+    "ModelPartAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

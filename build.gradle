@@ -1,0 +1,56 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://maven.createmod.net' }
+    maven { url = 'https://mvn.devos.one/snapshots' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Exact Create Reforged build supplied for this port. The nested jars are
+    // added as compile dependencies because Fabric's nested-jar metadata only
+    // guarantees runtime discovery, not Java compiler visibility.
+    modImplementation files('libs/create-fabric-6.0.10.4-1.21.1.jar')
+    modImplementation fileTree(dir: 'libs/nested', include: ['*.jar'])
+
+    // Compile-time annotations referenced by Create's Fabric/Porting Lib API.
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+// Compile the Create-specific adapter alongside the Fabric entrypoint.
+// This is intentionally explicit so the integration is not silently omitted.
+sourceSets {
+    main {
+        java {
+            srcDir 'src/createIntegration/java'
+        }
+    }
+}
