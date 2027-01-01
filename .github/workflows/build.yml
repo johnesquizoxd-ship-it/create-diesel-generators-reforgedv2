@@ -27,6 +27,13 @@ jobs:
           java-version: '21'
           cache: gradle
 
+      - name: Aplicar correcciones
+        run: |
+          unzip -o cdg-correccion-texturas.zip
+          F=src/main/java/com/jesz/createdieselgenerators/CreateDieselGeneratorsFabric.java
+          sed -i 's/\.strength(2\.0F, 6\.0F)))/.strength(2.0F, 6.0F).noOcclusion()))/' $F
+          grep -q noOcclusion $F
+
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
