@@ -30,9 +30,17 @@ jobs:
       - name: Aplicar correcciones
         run: |
           unzip -o cdg-correccion-texturas.zip
-          F=src/main/java/com/jesz/createdieselgenerators/CreateDieselGeneratorsFabric.java
-          sed -i 's/\.strength(2\.0F, 6\.0F)))/.strength(2.0F, 6.0F).noOcclusion()))/' $F
-          grep -q noOcclusion $F
+          unzip -o cdg-parche-2.zip
+          B=src/main/java/com/jesz/createdieselgenerators
+          M=$B/CreateDieselGeneratorsFabric.java
+          E=$B/content/diesel_engine/normal/DieselEngineKineticBlockEntity.java
+          sed -i 's/\.strength(2\.0F, 6\.0F)))/.strength(2.0F, 6.0F).noOcclusion()))/' $M
+          sed -i '/ItemGroupEvents\.modifyEntriesEvent/,+1d' $M
+          sed -i 's/TANK_CAPACITY = 1_000;/TANK_CAPACITY = 81_000;/' $E
+          sed -i 's/wholeMillibuckets, transaction)/wholeMillibuckets * 81L, transaction)/' $E
+          grep -q noOcclusion $M
+          grep -q 81_000 $E
+          grep -q '81L' $E
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
